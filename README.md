@@ -44,3 +44,22 @@ Salvar: POST /api/game/save com {"save_data":{"fase":2}}.
 - public/index.php: site de cadastro/login
 - public/api.php: API REST
 - src/: conexão, autenticação e utilitários HTTP
+
+
+## Deploy no Render
+
+1. No Render, crie um **Web Service** e conecte este repositório, branch `main`.
+2. Selecione **Docker** como ambiente. O Render detecta o `Dockerfile` na raiz.
+3. O servidor Apache escuta na porta 10000. Configure o Health Check Path como `/health.php`.
+4. Crie um banco **Render Postgres** separado. Copie os dados de conexão internos para as variáveis de ambiente do Web Service:
+   - `DB_HOST`: hostname interno do banco
+   - `DB_PORT`: porta do banco (normalmente 5432)
+   - `DB_NAME`: nome do banco
+   - `DB_USER`: usuário do banco
+   - `DB_PASSWORD`: senha do banco
+5. Configure também `CORS_ORIGINS` com a origem do site, se o navegador precisar chamar a API a partir de outra origem. O cliente Java do jogo não depende de CORS.
+6. Execute `database/schema.sql` no banco Render Postgres antes de testar cadastro e login.
+
+**Disponibilidade:** serviços web gratuitos entram em suspensão após 15 minutos sem tráfego e o Postgres gratuito expira após 30 dias. Para ficar realmente disponível 24/7 e manter os dados, escolha planos pagos adequados para o Web Service e para o banco. Consulte os preços atuais do Render antes de confirmar recursos.
+
+Não adicione senhas do banco ao GitHub. Cadastre-as somente em Environment do Render.
