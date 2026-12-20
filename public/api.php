@@ -2,7 +2,6 @@
 declare(strict_types=1);
 use HCP\Auth; use HCP\Database; use HCP\Http;
 require dirname(__DIR__).'/vendor/autoload.php';
-Http::cors();
 try {
  $pdo = Database::connection();
  $path = preg_replace('#^/api#','',parse_url($_SERVER['REQUEST_URI'] ?? '/',PHP_URL_PATH) ?: '/');
