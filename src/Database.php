@@ -14,7 +14,7 @@ final class Database {
   $user = getenv('DB_USER') ?: 'postgres';
   $password = getenv('DB_PASSWORD') ?: '';
   try {
-   $pdo = new PDO("pgsql:host={$host};port={$port};dbname={$name}", $user, $password, [
+   $pdo = new PDO("pgsql:host={$host};port={$port};dbname={$name};sslmode=require", $user, $password, [
     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
     PDO::ATTR_EMULATE_PREPARES => false
