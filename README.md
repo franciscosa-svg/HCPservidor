@@ -9,7 +9,7 @@ Site e API de contas para Hazes Contra Pomberos, usando PHP 8.2+ e PostgreSQL.
 - Apache com mod_rewrite ou servidor web apontando para public/
 
 ## Instalação
-1. Clone o repositório e copie .env.example para .env. Configure as variáveis de ambiente no servidor. PHP puro não carrega .env automaticamente.
+1. Clone o repositório. Configure DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD e TOKEN_TTL_HOURS nas Environment Variables do Render. O arquivo .env.example é apenas um modelo; o PHP não o carrega automaticamente.
 2. Crie o banco: CREATE DATABASE hcp;
 3. Execute database/schema.sql no banco hcp.
 4. Execute composer install.
@@ -34,7 +34,7 @@ Salvar: POST /api/game/save com {"save_data":{"fase":2}}.
 ## Segurança
 - Use HTTPS em produção.
 - Não coloque credenciais do banco no jogo nem no Git.
-- Configure CORS_ORIGINS com as origens permitidas.
+- O CORS foi removido porque o site e a API são servidos pela mesma origem e o cliente Java do jogo não usa CORS. Se futuramente um site em outro domínio chamar a API pelo navegador, será necessário configurar CORS restrito.
 - Senhas usam password_hash/password_verify e tokens aleatórios são armazenados no banco apenas como SHA-256.
 - Antes de abrir publicamente, implemente rate limiting, verificação de e-mail, recuperação de senha, limpeza de tokens expirados e monitoramento.
 - O salvamento é limitado a 64 KB e substitui o salvamento anterior do jogador.
