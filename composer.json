@@ -1,0 +1,7 @@
+{
+  "name": "hcp/servidor",
+  "description": "Site e API de contas do jogo Hazes Contra Pomberos",
+  "type": "project",
+  "require": {"php": "^8.2", "ext-pdo": "*", "ext-pdo_pgsql": "*"},
+  "autoload": {"psr-4": {"HCP\\": "src/"}}
+}
