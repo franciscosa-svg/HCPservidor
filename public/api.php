@@ -20,8 +20,8 @@ try {
  }
  if ($path === '/game/login') {
   Http::requireMethod('POST'); $in=Http::body(); $identity=trim((string)($in['identity']??'')); $password=(string)($in['password']??'');
-  $stmt=$pdo->prepare('SELECT id,username,email,password_hash,created_at FROM players WHERE LOWER(username)=LOWER(:identity) OR email=LOWER(:identity) LIMIT 1');
-  $stmt->execute(['identity'=>$identity]); $player=$stmt->fetch();
+  $stmt=$pdo->prepare('SELECT id,username,email,password_hash,created_at FROM players WHERE LOWER(username)=LOWER(:username_identity) OR email=LOWER(:email_identity) LIMIT 1');
+  $stmt->execute(['username_identity'=>$identity,'email_identity'=>$identity]); $player=$stmt->fetch();
   if (!$player || !password_verify($password,$player['password_hash'])) Http::json(['error'=>'Usuário/e-mail ou senha incorretos.'],401);
   unset($player['password_hash']); $token=Auth::issueToken($pdo,(int)$player['id']);
   Http::json(['message'=>'Login realizado.','player'=>$player,'token'=>$token]);
